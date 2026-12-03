@@ -1,7 +1,8 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef _RVINSTR_
 #define _RVINSTR_
 
-union rvrtype
+struct rvrtype
 {
     unsigned char opcode;
     unsigned char rd;
@@ -11,7 +12,7 @@ union rvrtype
     unsigned char funct7;
 };
 
-union rvitype
+struct rvitype
 {
     unsigned char opcode;
     unsigned char rd;
@@ -20,17 +21,17 @@ union rvitype
     unsigned short imm;
 };
 
-union rvstype
+struct rvstype
 {
     unsigned char opcode;
-    unsigned char imm;
+    unsigned char imm4;
     unsigned char funct3;
     unsigned char rs1;
     unsigned char rs2;
-    unsigned char imm;
+    unsigned char imm11;
 };
 
-union rvbtype
+struct rvbtype
 {
     unsigned char opcode;
     unsigned char imm11;
@@ -42,14 +43,14 @@ union rvbtype
     unsigned char imm12;
 };
 
-union rvutype
+struct rvutype
 {
     unsigned char opcode;
     unsigned char rd;
     unsigned int imm;
 };
 
-union rvjtype
+struct rvjtype
 {
     unsigned char opcode;
     unsigned char rd;
