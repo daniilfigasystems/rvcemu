@@ -2,8 +2,12 @@
 #ifndef _RVINSTR_
 #define _RVINSTR_
 
-struct rvrtype
-{
+#define RV_INSTR_TYPE_LOAD   0x03
+#define RV_INSTR_TYPE_IARITH 0x13
+#define RV_INSTR_TYPE_STORE  0x23
+#define RV_INSTR_TYPE_ARITH  0x33
+
+struct rvrtype {
     unsigned char opcode;
     unsigned char rd;
     unsigned char funct3;
@@ -12,8 +16,7 @@ struct rvrtype
     unsigned char funct7;
 };
 
-struct rvitype
-{
+struct rvitype {
     unsigned char opcode;
     unsigned char rd;
     unsigned char funct3;
@@ -21,8 +24,7 @@ struct rvitype
     unsigned short imm;
 };
 
-struct rvstype
-{
+struct rvstype {
     unsigned char opcode;
     unsigned char imm4;
     unsigned char funct3;
@@ -31,8 +33,7 @@ struct rvstype
     unsigned char imm11;
 };
 
-struct rvbtype
-{
+struct rvbtype {
     unsigned char opcode;
     unsigned char imm11;
     unsigned char imm4;
@@ -43,15 +44,13 @@ struct rvbtype
     unsigned char imm12;
 };
 
-struct rvutype
-{
+struct rvutype {
     unsigned char opcode;
     unsigned char rd;
     unsigned int imm;
 };
 
-struct rvjtype
-{
+struct rvjtype {
     unsigned char opcode;
     unsigned char rd;
     unsigned char imm19;

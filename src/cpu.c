@@ -17,8 +17,12 @@ static int rvmemset(void *dst, int v, unsigned long n)
     return n;
 }
 
-RV_STATUS rvinitstate(struct rvstate *state)
+RV_STATUS rvinitstate(struct rvstate *state, rvreadmemfunc readfunc, rvwritememfunc writefunc)
 {
+    if (state == NULL || readfunc == NULL || writefunc == NULL) {
+        return RV_ST_FAILURE;
+    }
+
     rvmemset(state, 0, sizeof(struct rvstate));
 
     return RV_ST_SUCCESS;
@@ -146,5 +150,46 @@ int rvimmj(struct rvjtype d)
 
 rvinstr rvfetch(struct rvstate *state)
 {
-    /* TODO */
+    rvinstr instr;
+
+    instr = RDMEMD(GPR(RV_REG_PC));
+
+    return instr;
+}
+
+RV_STATUS rvstep(struct rvstate *state)
+{
+    struct rvrtype rtype;
+    struct rvitype itype;
+    struct rvstype stype;
+    struct rvbtype btype;
+    struct rvutype utype;
+    struct rvjtype jtype;
+    rvinstr instr;
+
+    instr = rvfetch(state);
+
+    switch (instr & 0x7F) {
+        case RV_INSTR_TYPE_LOAD:
+            itype = rvdecodei(instr);
+
+            switch(itype.funct3) {
+                case 0x00: /* LB (I) */
+                    GPR(itype.rd) = RDMEMB(GPR(itype.rs1) + itype.imm);
+                    break;
+                case 0x01: /* LH (I) */
+                    GPR(itype.rd) = RDMEMW(GPR(itype.rs1) + itype.imm);
+                    break;
+                case 0x02: /* LW (I) */
+                    GPR(itype.rd) = RDMEMD(GPR(itype.rs1) + itype.imm);
+                    break;
+                case 0x04: /* LBU (I) */
+                    GPR(itype.rd) = (unsigned long)RDMEMB(GPR(itype.rs1) + itype.imm);
+                    break;
+                case 0x05: /* LHU (I) */
+                    GPR(itype.rd) = (unsigned long)RDMEMW(GPR(itype.rs1) + itype.imm);
+                    break;
+            }
+            break;
+    }
 }
